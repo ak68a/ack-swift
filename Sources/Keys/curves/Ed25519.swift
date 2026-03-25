@@ -109,21 +109,11 @@ public func verifyEd25519(signature: Data, message: Data, publicKey: Data) throw
         throw KeyError.invalidKeyData
     }
 
-    // Check if this is a secp256k1 signature
-    // if isSecp256k1Signature(signature) {
-    //     throw KeyError.invalidFormat
-    // }
-
-    // Debug: Print public key bytes
-    print("\nVerifying with public key: \(publicKey.map { String(format: "%02x", $0) }.joined())")
-    print("Public key length: \(publicKey.count)")
-
     // Try to parse the public key and verify the signature using CryptoKit
     do {
         let key = try Curve25519.Signing.PublicKey(rawRepresentation: publicKey)
         return key.isValidSignature(signature, for: message)
     } catch {
-        print("Error parsing public key: \(error)")
         throw KeyError.invalidKeyData
     }
 }

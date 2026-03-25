@@ -178,9 +178,6 @@ public enum JWK: Encoding, PublicKeyEncoder {
                 let pubkey = try P256K.Signing.PublicKey(dataRepresentation: publicKey, format: .compressed)
                 let uncompressed = pubkey.dataRepresentation  // Use dataRepresentation property
 
-                // Debug: Print the format of the key
-                print("P256K key format: first byte = \(uncompressed[0]), length = \(uncompressed.count)")
-
                 // For JWK, we need uncompressed format (65 bytes)
                 // If P256K returns compressed format, we need to convert it
                 if uncompressed.count == 33 {

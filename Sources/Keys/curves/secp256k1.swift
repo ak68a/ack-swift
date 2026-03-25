@@ -152,12 +152,6 @@ public func verifySecp256k1(signature: Data, message: Data, publicKey: Data) thr
             return false
         }
 
-        // TODO: Uncomment for cross-algorithm validation
-        // Check if this is an Ed25519 signature
-        // if isEd25519Signature(signature) {
-        //     return false  // Reject Ed25519 signatures when verifying secp256k1
-        // }
-
         // Let P256K handle the cryptographic verification
         let pubkey = try P256K.Signing.PublicKey(dataRepresentation: publicKey, format: format)
         let sig = try P256K.Signing.ECDSASignature(dataRepresentation: signature)
