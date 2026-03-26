@@ -77,15 +77,16 @@ private func getPublicKey(from privateKey: Data) throws -> Data {
     return pubkey.dataRepresentation
 }
 
-/// Sign a message using a secp256k1 private key
+/// Sign a message using a secp256k1 private key.
+/// Returns the signature in compact (r || s) format (64 bytes).
 public func signSecp256k1(_ message: Data, privateKey: Data) throws -> Data {
     do {
         let _ = try P256K.Context.create()
         let seckey = try P256K.Signing.PrivateKey(dataRepresentation: privateKey)
         let signature = try seckey.signature(for: message)
-        let sigData = signature.dataRepresentation
+        let sigData = try signature.compactRepresentation
 
-        // Basic validation that P256K might not do
+        // Basic validation
         guard sigData.count == 64 else {
             throw KeyError.invalidFormat
         }
@@ -100,8 +101,9 @@ public func signSecp256k1(_ message: Data, privateKey: Data) throws -> Data {
         }
 
         return sigData
+    } catch let error as KeyError {
+        throw error
     } catch {
-        // Convert P256K errors to KeyError.invalidKeyData
         throw KeyError.invalidKeyData
     }
 }
@@ -152,9 +154,9 @@ public func verifySecp256k1(signature: Data, message: Data, publicKey: Data) thr
             return false
         }
 
-        // Let P256K handle the cryptographic verification
+        // Parse compact (r || s) signature and verify
         let pubkey = try P256K.Signing.PublicKey(dataRepresentation: publicKey, format: format)
-        let sig = try P256K.Signing.ECDSASignature(dataRepresentation: signature)
+        let sig = try P256K.Signing.ECDSASignature(compactRepresentation: signature)
         return pubkey.isValidSignature(sig, for: message)
     } catch {
         // Convert P256K errors to KeyError.invalidKeyData
