@@ -1,2 +1,9 @@
-// Placeholder — not yet implemented.
-// Will contain ACK-ID controller credentials and A2A identity verification.
+// Identity (ACK-ID) package — Controller credentials for agent identity.
+//
+// Public API:
+//   - createControllerCredential(_:) -> W3CCredential
+//   - isControllerClaim(_:) -> Bool
+//   - isControllerCredential(_:) -> Bool
+//
+// Types:
+//   - CreateControllerCredentialParams

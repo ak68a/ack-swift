@@ -57,27 +57,25 @@ Swift SDK for Agent Commerce Kit (iOS/macOS). Currently only Keys package is imp
 
 ---
 
-## Phase 5: ACK-ID
+## Phase 5: ACK-ID — DONE
 
 | # | Task | Effort | Status |
 |---|------|--------|--------|
-| 5.1 | ControllerCredential model + issuance | Medium | TODO |
-| 5.2 | A2A integration (agent-to-agent identity verification) | Medium | TODO |
-| 5.3 | ACK-ID tests | Medium | TODO |
+| 5.1 | ControllerCredential model + issuance | Medium | DONE ✓ |
+| 5.2 | A2A integration (agent-to-agent identity verification) | Medium | DEFERRED |
+| 5.3 | ACK-ID tests | Medium | DONE ✓ |
 
-**Total Phase 5 effort**: ~8-12 hours. Depends on: all above
+**Note**: A2A integration deferred — requires @a2a-js/sdk equivalent for Swift.
 
 ---
 
-## Phase 6: ACK-Pay
+## Phase 6: ACK-Pay — DONE
 
 | # | Task | Effort | Status |
 |---|------|--------|--------|
-| 6.1 | Payment request model + signing | Medium | TODO |
-| 6.2 | Payment receipt verification | Medium | TODO |
-| 6.3 | ACK-Pay tests | Medium | TODO |
-
-**Total Phase 6 effort**: ~8-12 hours. Depends on: all above
+| 6.1 | Payment request model + signing | Medium | DONE ✓ |
+| 6.2 | Payment receipt verification | Medium | DONE ✓ |
+| 6.3 | ACK-Pay tests | Medium | DONE ✓ |
 
 ---
 
