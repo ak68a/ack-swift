@@ -1,6 +1,6 @@
 # ack-swift Roadmap
 
-Swift SDK for Agent Commerce Kit (iOS/macOS). Currently only Keys package is implemented.
+Swift SDK for Agent Commerce Kit (iOS/macOS). All 6 core packages implemented.
 
 **Repo**: `ak68a/ack-swift`
 **Location**: `/Users/vayu/Documents/Dev/projects/agentcommercekit/ack-swift`
@@ -79,10 +79,32 @@ Swift SDK for Agent Commerce Kit (iOS/macOS). Currently only Keys package is imp
 
 ---
 
+## Deferred Work
+
+Items deferred from the initial implementation that should be addressed for full TypeScript parity:
+
+### High Priority
+- **Bitstring revocation (VC)** — Check credential revocation against status list credentials. Requires HTTP client to fetch status list URLs and bitstring decoding. Blocks production use of long-lived credentials.
+- **did:web support (DID)** — Resolve `did:web` URIs by fetching `/.well-known/did.json`. Requires HTTP client. Important for interop with server-side agents.
+- **DID resolver protocol (DID)** — Pluggable resolver interface matching TypeScript's `Resolvable`. Currently verification requires passing public keys directly; a resolver would enable verification from DID URIs alone.
+
+### Medium Priority
+- **A2A identity verification (ACK-ID)** — Agent-to-agent challenge/response authentication using JWT-signed messages with nonces. Requires a Swift A2A SDK equivalent or message format definition.
+- **did:pkh support (DID)** — Create/resolve `did:pkh` URIs from blockchain addresses (EVM, Solana). Requires CAIP-10 account ID support.
+- **Cross-platform interop vectors (VC, ACK-ID, ACK-Pay)** — Golden test vectors for credential signing matching TypeScript output.
+- **VerifiablePresentation signing** — Sign/verify presentations wrapping multiple credentials.
+
+### Lower Priority
+- **Claim verifier strategy (VC)** — Pluggable `ClaimVerifier` protocol for custom credential subject validation per type.
+- **AgentCard service endpoints (ACK-ID)** — Helper for A2A agent discovery via DID service endpoints.
+- **Payment request expiry validation (ACK-Pay)** — Verify `expiresAt` field on payment request tokens.
+- **Schema validation (all packages)** — Runtime validation of incoming data against expected shapes (equivalent of valibot/zod schemas in TS).
+
+---
+
 ## Key Context
 
-- **Package dependency order**: Keys (done) → JWT → DID → VC → ACK-ID → ACK-Pay
-- **Total effort for full parity**: ~100-150 hours
-- **Quick wins in Phase 1** are trivial and should be done first
+- **Package dependency order**: Keys → JWT → DID → VC → ACK-ID → ACK-Pay
+- **All 6 phases complete** — 83 tests passing across the full stack
 - **TypeScript repo is the reference** — port patterns, not re-invent
-- **Keys package structure** is well-done and sets the pattern for remaining packages
+- **Cross-platform interop verified** for Keys (signature format), JWT (golden vectors), and DID (did:key URIs)
