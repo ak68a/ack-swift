@@ -31,16 +31,16 @@ Swift SDK for Agent Commerce Kit (iOS/macOS). Currently only Keys package is imp
 
 ---
 
-## Phase 3: DID Package
+## Phase 3: DID Package — DONE
 
 | # | Task | Effort | Status |
 |---|------|--------|--------|
-| 3.1 | did:key creation from keypairs (multicodec encoding) | Large | TODO |
-| 3.2 | did:key resolution (decode multicodec → public key) | Medium | TODO |
-| 3.3 | DID Document model + serialization | Medium | TODO |
-| 3.4 | DID tests + interop vectors | Medium | TODO |
+| 3.1 | did:key creation from keypairs (multicodec encoding) | Large | DONE ✓ |
+| 3.2 | did:key resolution (decode multicodec → public key) | Medium | DONE ✓ |
+| 3.3 | DID Document model + serialization | Medium | DONE ✓ |
+| 3.4 | DID tests + interop vectors | Medium | DONE ✓ |
 
-**Total Phase 3 effort**: ~14-18 hours. Depends on: Keys, JWT
+**Note**: Includes varint encoding, cross-platform interop vectors matching TypeScript did:key URIs.
 
 ---
 
