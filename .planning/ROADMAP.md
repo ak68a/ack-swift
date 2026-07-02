@@ -3,7 +3,7 @@
 Swift SDK for Agent Commerce Kit (iOS/macOS). All 6 core packages implemented.
 
 **Repo**: `ak68a/ack-swift`
-**Location**: `/Users/vayu/Documents/Dev/projects/agentcommercekit/ack-swift`
+**Location**: `/Users/vayu/Dev/projects/agentcommercekit/ack-swift`
 
 ---
 
